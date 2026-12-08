@@ -42,7 +42,7 @@ jobs:
       - name: Build and audit
         run: make build
 
-  # The layouts come from the l90s theme in ssg-themes.github.io.
+  # The layouts come from the studio theme in ssg-themes.github.io.
   # Check the theme out at a pinned commit and fail when the committed
   # _layouts/ differ from it, so a layout change made here without the
   # theme change (or the reverse) is caught in review. Bump THEME_SHA in
@@ -52,9 +52,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      # Pending: themes/l90s is not yet in ssg-themes.github.io (handed to
+      # Pending: themes/studio is not yet in ssg-themes.github.io (handed to
       # the theme maintainer); this job fails until the real commit lands.
-      THEME_SHA: "PENDING-l90s-theme"
+      THEME_SHA: "PENDING-studio"
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -71,8 +71,8 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/l90s
+          make theme-sync THEME_DIR=.theme/themes/studio
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/l90s at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/studio at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi

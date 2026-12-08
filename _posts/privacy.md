@@ -13,12 +13,46 @@ changefreq: "monthly"
 eyebrow: "Privacy"
 headline: "Your privacy is important to us"
 lead: "What this website collects, who processes it, and the rights you have."
+brand_name: "L90S"
+logo: "https://cloudcdn.pro/l90s/v1/logos/l90s.svg"
+icon_svg: "https://cloudcdn.pro/l90s/v1/logos/l90s.svg"
+icon_ico: "https://cloudcdn.pro/l90s/v1/favicon.ico"
+touch_icon: "https://cloudcdn.pro/l90s/v1/icons/180x180.png"
+org_logo: "https://cloudcdn.pro/l90s/v1/icons/512x512.png"
+social_image: "https://cloudcdn.pro/l90s/v1/icons/512x512.png"
+social_image_width: "512"
+social_image_height: "512"
+social_image_alt: "L90S logo: a mountain range above water"
+theme_color: "#173c67"
+img_origin: "https://cloudcdn.pro"
+form_origin: "https://formspree.io"
+org_type: "ProfessionalService"
+org_description: "Fractional CFO services: part-time financial leadership for startups and emerging businesses."
+copyright_year: "2023"
+copyright_holder: "L90S"
+nav_1_label: "Home"
+nav_1_url: "/"
+nav_2_label: "About"
+nav_2_url: "/about/"
+nav_3_label: "Contact"
+nav_3_url: "/contact/"
+foot_1_label: "About"
+foot_1_url: "/about/"
+foot_2_label: "Contact"
+foot_2_url: "/contact/"
+foot_3_label: "Privacy policy"
+foot_3_url: "/privacy/"
+foot_4_label: "Terms of use"
+foot_4_url: "/terms/"
+foot_5_label: "LinkedIn"
+foot_5_url: "https://www.linkedin.com/in/laurent-saurel-442547"
 ---
 ## Information collection and use
 
 We do not set cookies and we do not run analytics or tracking scripts on this
-website. The only script the pages load is the site's own search, which runs in
-your browser and sends nothing to us.
+website. The only scripts the pages load are the site's own search and its
+colour mode switch, which run in your browser and send nothing to us. The
+switch remembers a light or dark choice in your browser's local storage.
 
 ## Hosting
 

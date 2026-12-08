@@ -36,7 +36,7 @@ make serve    # build, then serve on http://127.0.0.1:8000
 | Path | What it holds |
 | --- | --- |
 | `_posts/` | The pages, in Markdown with front matter |
-| `_layouts/` | The `l90s` theme; CI fails when it differs from `themes/l90s` in [ssg-themes][02] at the pinned commit (`make theme-sync`) |
+| `_layouts/` | The `studio` theme (anonymous; the brand is front matter in `_posts/`); CI fails when it differs from `themes/studio` in [ssg-themes][02] at the pinned commit (`make theme-sync`) |
 | `scripts/` | Contrast gate, post-build step, SEO checks |
 | `worker/`, `wrangler.jsonc` | The Cloudflare Worker that serves `public/` |
 | `docs/WEBSITE-RUNBOOK.md` | The site's checklist against the website standard |

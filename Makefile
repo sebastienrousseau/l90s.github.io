@@ -6,7 +6,7 @@ all: build
 help:
 	@echo "make build  - build the site into public/ and run every check"
 	@echo "make serve  - build, then serve public/ on http://127.0.0.1:8000"
-	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/l90s - copy _layouts/ from the theme"
+	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/studio - copy _layouts/ from the theme"
 	@echo "make clean  - remove build output"
 
 # ssg is the release pinned in mise.toml (CI installs the same one).
@@ -26,7 +26,7 @@ build:
 serve: build
 	python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
-# The layouts come from the l90s theme in ssg-themes.github.io; CI
+# The layouts come from the studio theme in ssg-themes.github.io; CI
 # fails when _layouts/ differs from the theme at its pinned commit.
 theme-sync:
 	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)"; exit 1; }

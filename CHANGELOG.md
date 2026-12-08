@@ -6,10 +6,13 @@
 
 - Built with ssg 0.0.77, pinned in `mise.toml` and in CI with the release
   archive's SHA-256. The 2023 layouts (Shokunin 0.0.20) no longer built.
-- New layouts in the shape of an ssg theme (`l90s`), with no CSS framework
-  and no third-party script: light and dark colour tokens gated at WCAG
-  AAA contrast, a strict Content Security Policy, and every image served
-  from cloudcdn.pro.
+- New layouts from the anonymous `studio` ssg theme, with no CSS
+  framework and no third-party script: one shell with header and footer
+  partials, the gallery's system/light/dark mode control, light, dark and
+  Display P3 colour tokens gated at WCAG AAA contrast, a strict Content
+  Security Policy, and every image served from cloudcdn.pro. The brand
+  (name, logo, icons, links, copyright holder, image and form hosts) is
+  front matter in `_posts/`, not in the layouts.
 - Served by Cloudflare Workers static assets (`l90s-preview` on
   workers.dev, `l90s` on l90s.com) instead of GitHub Pages; the 404 page
   answers with a 404 status.

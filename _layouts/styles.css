@@ -1,22 +1,39 @@
 /*!
- * L90S theme. One stylesheet, no framework, no script.
+ * Studio: site stylesheet. SPDX-License-Identifier: MIT
  *
- * Colours are tokens, declared once for light and once for dark (the
- * operating system's preference decides). scripts/contrast.py reads both
- * blocks and fails the build unless every text pair reaches 7:1 (WCAG
- * AAA) and every non-text pair 3:1.
+ * A small studio or agency look on the system sans-serif: a white top
+ * bar, a deep navy hero band with an uppercase eyebrow, a warm paper
+ * ground for long prose, and a plain footer. One stylesheet, no
+ * framework.
+ *
+ * Colours are the gallery's design tokens, declared for light, for a
+ * dark operating system (unless the visitor chose light) and for an
+ * explicit dark choice, then restated in Display P3 for wide-gamut
+ * screens. scripts/contrast.py holds every pair to WCAG AAA (text 7:1,
+ * non-text 3:1), the hero's own inks included.
  */
 
-:root {
+/* Light: the default, and what an unstamped light-preferring viewer
+   sees. */
+:root,
+:root[data-theme="light"] {
   --bg: #fbf9f0;
   --surface: #ffffff;
+  --surface-soft: #f3f0e3;
+
   --ink: #18212c;
   --ink-soft: #364352;
+  --ink-muted: #364352;
+
   --accent: #0b4a8f;
   --accent-hover: #082f5c;
   --accent-ink: #ffffff;
+  --accent-soft: #e2ebf6;
+  --on-accent-soft: #082f5c;
+
   --line: #6b7787;
   --focus: #0b4a8f;
+
   --hero-bg: #173c67;
   --hero-ink: #ffffff;
   --hero-ink-soft: #dbe7f5;
@@ -25,22 +42,34 @@
   --hero-button-ink: #173c67;
   --hero-button-bg: #ffffff;
 
+  color-scheme: light;
+
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --measure: 44rem;
   --radius: 0.5rem;
 }
 
+/* Dark: redefine colour tokens only. Guarded so an explicit light
+   choice still wins on a dark operating system. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0f1720;
     --surface: #16212e;
+    --surface-soft: #1b2836;
+
     --ink: #eef2f6;
     --ink-soft: #c9d3de;
+    --ink-muted: #c9d3de;
+
     --accent: #9ccbff;
     --accent-hover: #cfe5ff;
     --accent-ink: #0f1720;
+    --accent-soft: #1c3350;
+    --on-accent-soft: #cfe5ff;
+
     --line: #7d8b9b;
     --focus: #9ccbff;
+
     --hero-bg: #0b2442;
     --hero-ink: #ffffff;
     --hero-ink-soft: #d3e1f1;
@@ -48,7 +77,38 @@
     --hero-line: #7f9fc4;
     --hero-button-ink: #0b2442;
     --hero-button-bg: #ffffff;
+
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1720;
+  --surface: #16212e;
+  --surface-soft: #1b2836;
+
+  --ink: #eef2f6;
+  --ink-soft: #c9d3de;
+  --ink-muted: #c9d3de;
+
+  --accent: #9ccbff;
+  --accent-hover: #cfe5ff;
+  --accent-ink: #0f1720;
+  --accent-soft: #1c3350;
+  --on-accent-soft: #cfe5ff;
+
+  --line: #7d8b9b;
+  --focus: #9ccbff;
+
+  --hero-bg: #0b2442;
+  --hero-ink: #ffffff;
+  --hero-ink-soft: #d3e1f1;
+  --hero-accent: #bcdcff;
+  --hero-line: #7f9fc4;
+  --hero-button-ink: #0b2442;
+  --hero-button-bg: #ffffff;
+
+  color-scheme: dark;
 }
 
 *,
@@ -172,6 +232,18 @@ a:hover {
 .topbar-link[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+
+/* On a phone the three links, the search button and the mode control
+   share one row under the brand: tighter link padding keeps them there. */
+@media (max-width: 30rem) {
+  .topbar-inner {
+    gap: 0.25rem 1rem;
+  }
+
+  .topbar-link {
+    padding-inline: 0.5rem;
+  }
 }
 
 /* Hero ------------------------------------------------------------------- */
@@ -313,6 +385,12 @@ a:hover {
   margin: 0 0 1.25rem;
 }
 
+.prose :is(p, ul, ol, pre, table, blockquote) + p:not([class]) {
+  /* WCAG 1.4.8 (AAA): a paragraph after running text sits at least 1.5x
+     the line spacing below it (line-height 1.65 x 1.5). */
+  margin-top: 2.475em;
+}
+
 .prose li + li {
   margin-top: 0.375rem;
 }
@@ -403,8 +481,96 @@ a:hover {
   min-height: 44px;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The generator's search button keeps its visible "Search" word, which
+   is its accessible name; the shortcut hint is hidden so the visible text
+   stays part of that name (WCAG 2.5.3). */
+#ssg-search-btn kbd {
+  display: none;
+}
+
+/* The gallery's three-state mode control (system, light, dark). */
+#mode-toggle.theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+#mode-toggle.theme-toggle:hover {
+  border-color: var(--accent);
+}
+#mode-toggle .theme-icon { line-height: 1; }
+#mode-toggle .theme-icon::before { content: "🖥️"; font-size: 1.125rem; }
+:root[data-theme="light"] #mode-toggle .theme-icon::before { content: "☀️"; }
+:root[data-theme="dark"] #mode-toggle .theme-icon::before { content: "🌙"; }
+
+/* Display P3: the accent, its hover and the focus ring restated with
+   about a fifth more chroma in light mode and a tenth in dark mode, at
+   unchanged luminance, for wide-gamut screens. scripts/contrast.py gates
+   these too. */
+@media (color-gamut: p3) {
+  :root,
+  :root[data-theme="light"] {
+    --accent: color(display-p3 0.0506 0.2842 0.5769);
+    --accent-hover: color(display-p3 0.0354 0.1805 0.3715);
+    --focus: color(display-p3 0.0506 0.2842 0.5769);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: color(display-p3 0.6346 0.7919 0.9993);
+      --accent-hover: color(display-p3 0.8216 0.8960 0.9996);
+      --focus: color(display-p3 0.6346 0.7919 0.9993);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --accent: color(display-p3 0.6346 0.7919 0.9993);
+    --accent-hover: color(display-p3 0.8216 0.8960 0.9996);
+    --focus: color(display-p3 0.6346 0.7919 0.9993);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  #mode-toggle.theme-toggle {
+    border: 1px solid ButtonText;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
   }
 }

@@ -5,10 +5,12 @@
     <p class="eyebrow">{{eyebrow}}</p>
     <h1 id="hero-heading">{{headline}}</h1>
     <p class="lead">{{lead}}</p>
+    {{#if cta_1_label}}
     <div class="cta-row">
-      <a class="btn btn-primary" href="{{site_path}}contact/">Contact</a>
-      <a class="btn btn-secondary" href="{{site_path}}about/">About</a>
+      <a class="btn btn-primary" href="{{cta_1_url}}">{{cta_1_label}}</a>
+      {{#if cta_2_label}}<a class="btn btn-secondary" href="{{cta_2_url}}">{{cta_2_label}}</a>{{/if}}
     </div>
+    {{/if}}
   </div>
 </section>
 
