@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>{{title}}</title>
+
+    <!-- Same-origin policy. Images come only from cloudcdn.pro; the
+         contact form posts to Formspree. The site runs no script. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               base-uri 'none';
+               object-src 'none';
+               script-src 'self';
+               style-src 'self';
+               img-src 'self' https://cloudcdn.pro data:;
+               font-src 'self';
+               connect-src 'self';
+               manifest-src 'self';
+               form-action 'self' https://formspree.io"
+    />
+
+    {{!primary}}
+    {{!opengraph}}
+    {{!twitter}}
+    {{!apple}}
+    {{!microsoft}}
+
+    <!-- Absolute URLs: Open Graph consumers do not resolve relative paths. -->
+    <meta property="og:image" content="https://cloudcdn.pro/l90s/v1/icons/512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="L90S logo: a mountain range above water" />
+    <meta name="twitter:image" content="https://cloudcdn.pro/l90s/v1/icons/512x512.png" />
+
+    <link rel="canonical" href="{{permalink}}" />
+
+    <link rel="alternate" type="application/rss+xml" title="L90S - RSS" href="{{site_path}}rss.xml" />
+    <link rel="manifest" href="{{site_path}}manifest.json" />
+    <link rel="icon" href="https://cloudcdn.pro/l90s/v1/logos/l90s.svg" type="image/svg+xml" />
+    <link rel="icon" href="https://cloudcdn.pro/l90s/v1/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="https://cloudcdn.pro/l90s/v1/icons/180x180.png" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#173c67" />
+
+    <!-- Authored structured data. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{site_url}}#website",
+            "url": "{{site_url}}",
+            "name": "L90S",
+            "description": "Fractional CFO services for startups and emerging businesses.",
+            "inLanguage": "{{language}}",
+            "publisher": { "@id": "{{site_url}}#organization" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "{{site_url}}#organization",
+            "name": "L90S",
+            "url": "{{site_url}}",
+            "logo": "https://cloudcdn.pro/l90s/v1/icons/512x512.png",
+            "description": "Fractional CFO services: part-time financial leadership for startups and emerging businesses."
+          },
+          {
+            "@type": "WebPage",
+            "@id": "{{permalink}}#webpage",
+            "url": "{{permalink}}",
+            "name": "{{title}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "isPartOf": { "@id": "{{site_url}}#website" },
+            "publisher": { "@id": "{{site_url}}#organization" },
+            "datePublished": "{{date}}"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="{{site_path}}styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    {{> header}}
+
+    <main id="main">
+      {{#block "main"}}{{/block}}
+    </main>
+
+    {{> footer}}
+  </body>
+</html>

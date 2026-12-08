@@ -1,0 +1,23 @@
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="topbar-brand" href="{{site_path}}" rel="home">
+      <img class="brand-logo" src="https://cloudcdn.pro/l90s/v1/logos/l90s.svg" alt="L90S home" width="40" height="40" />
+      <span class="brand-word" aria-hidden="true">L90S</span>
+    </a>
+
+    <!-- Three links: they fit on one line at every width, so the menu
+         needs no toggle. -->
+    <div class="topbar-end">
+      <nav class="topbar-nav" aria-label="Primary">
+        <ul class="topbar-links">
+          <li><a class="topbar-link" href="{{site_path}}" {{#if nav_home}}aria-current="page"{{/if}}>Home</a></li>
+          <li><a class="topbar-link" href="{{site_path}}about/" {{#if nav_about}}aria-current="page"{{/if}}>About</a></li>
+          <li><a class="topbar-link" href="{{site_path}}contact/" {{#if nav_contact}}aria-current="page"{{/if}}>Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Search trigger slot: the generator puts its search button here. -->
+      <span data-ssg-search></span>
+    </div>
+  </div>
+</header>

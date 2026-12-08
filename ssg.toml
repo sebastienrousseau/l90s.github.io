@@ -1,0 +1,12 @@
+# Site configuration for l90s.com, built with `make build`.
+# The paths are relative to the repository root.
+
+site_name = "L90S"
+site_title = "L90S: Fractional CFO Services for Growing Businesses"
+site_description = "L90S provides fractional CFO services: part-time financial leadership that helps startups and emerging businesses plan growth and cut costs."
+base_url = "https://l90s.com"
+language = "en-US"
+
+content_dir = "_posts"
+template_dir = "_layouts"
+output_dir = "public"

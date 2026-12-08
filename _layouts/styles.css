@@ -1,0 +1,410 @@
+/*!
+ * L90S theme. One stylesheet, no framework, no script.
+ *
+ * Colours are tokens, declared once for light and once for dark (the
+ * operating system's preference decides). scripts/contrast.py reads both
+ * blocks and fails the build unless every text pair reaches 7:1 (WCAG
+ * AAA) and every non-text pair 3:1.
+ */
+
+:root {
+  --bg: #fbf9f0;
+  --surface: #ffffff;
+  --ink: #18212c;
+  --ink-soft: #364352;
+  --accent: #0b4a8f;
+  --accent-hover: #082f5c;
+  --accent-ink: #ffffff;
+  --line: #6b7787;
+  --focus: #0b4a8f;
+  --hero-bg: #173c67;
+  --hero-ink: #ffffff;
+  --hero-ink-soft: #dbe7f5;
+  --hero-accent: #bcdcff;
+  --hero-line: #9fbbd9;
+  --hero-button-ink: #173c67;
+  --hero-button-bg: #ffffff;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --measure: 44rem;
+  --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1720;
+    --surface: #16212e;
+    --ink: #eef2f6;
+    --ink-soft: #c9d3de;
+    --accent: #9ccbff;
+    --accent-hover: #cfe5ff;
+    --accent-ink: #0f1720;
+    --line: #7d8b9b;
+    --focus: #9ccbff;
+    --hero-bg: #0b2442;
+    --hero-ink: #ffffff;
+    --hero-ink-soft: #d3e1f1;
+    --hero-accent: #bcdcff;
+    --hero-line: #7f9fc4;
+    --hero-button-ink: #0b2442;
+    --hero-button-bg: #ffffff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  color: var(--accent);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Top bar ---------------------------------------------------------------- */
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-word {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.topbar-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.topbar-link:hover,
+.topbar-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  padding-block: clamp(3rem, 9vw, 6.5rem);
+}
+
+.hero-page {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.hero-copy {
+  max-width: var(--measure);
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.hero .lead {
+  margin: 0;
+  color: var(--hero-ink-soft);
+  font-size: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--hero-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow-plain {
+  color: var(--accent);
+}
+
+.hero a {
+  color: var(--hero-ink);
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cta-row-centred {
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8.5rem;
+  min-height: 48px;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.hero .btn-primary {
+  background: var(--hero-button-bg);
+  border-color: var(--hero-button-bg);
+  color: var(--hero-button-ink);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--hero-line);
+  color: var(--hero-ink);
+}
+
+.hero .btn:hover {
+  text-decoration: underline;
+}
+
+.hero :focus-visible {
+  outline-color: var(--hero-accent);
+}
+
+/* Content ---------------------------------------------------------------- */
+
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.prose h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.375rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-center.prose {
+  margin-inline: auto;
+}
+
+/* Contact form ----------------------------------------------------------- */
+
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.hint {
+  margin: 0.375rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-credit {
+  margin: 0;
+}
+
+.footer-links a,
+.footer-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
