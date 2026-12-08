@@ -3,55 +3,56 @@
 <img
   align="right"
   alt="Logo of L90S"
-  height="261"
-  src="https://kura.pro/l90s/images/logos/l90s.webp"
-  width="261"
+  height="160"
+  src="https://cloudcdn.pro/l90s/v1/logos/l90s.svg"
+  width="160"
   />
 
 <!-- markdownlint-enable MD033 MD041 -->
 
-# l90s.com - Official Website 🌏
+# l90s.com
 
-Welcome to the repository for [l90s.com][00], established to address the unique
-financial needs of new entrepreneurs and founders, offering a cost-effective
-solution.
+The source of [l90s.com][00], the website of L90S: fractional CFO services,
+part-time financial leadership for startups and emerging businesses that
+cannot yet justify a full-time Chief Financial Officer.
 
-## Quick Start Guide
+## Build
 
-Setting up and running the website locally is easy and quick with the
-[Shokunin Static Site Generator (SSG)][00].
-
-### Prerequisites
-
-Ensure you have the **Rust toolchain** installed. If not, follow the guide on
-the [Rust website][01] to set it up.
-
-### Installation & Usage
-
-1. Install Shokunin SSG:
+The site is built with [SSG][01] (Shokunin), at the release pinned in
+`mise.toml`:
 
 ```shell
-cargo install ssg
+mise install
+make build    # build into public/ and run every check
+make serve    # build, then serve on http://127.0.0.1:8000
 ```
 
-2. Clone the repository
+`make build` gates the colour tokens (WCAG AAA contrast), builds with
+`ssg`, finishes and prunes the output (`scripts/post-build.py`), then runs
+`ssg audit` and the URL checks in `scripts/check-seo.py`.
 
-```shell
-git clone https://github.com/sebastienrousseau/l90s.github.io.git
-```
+## Layout
 
-3. Change into the repository directory:
+| Path | What it holds |
+| --- | --- |
+| `_posts/` | The pages, in Markdown with front matter |
+| `_layouts/` | The `studio` theme (anonymous; the brand is front matter in `_posts/`); CI fails when it differs from `themes/studio` in [ssg-themes][02] at the pinned commit (`make theme-sync`) |
+| `scripts/` | Contrast gate, post-build step, SEO checks |
+| `worker/`, `wrangler.jsonc` | The Cloudflare Worker that serves `public/` |
+| `docs/WEBSITE-RUNBOOK.md` | The site's checklist against the website standard |
 
-```shell
-cd l90s.github.io
-```
+## Deploy
 
-4. Generate the static site for l90s.com:
+GitHub Actions builds the site and deploys it to Cloudflare Workers static
+assets: a dry run on pull requests, the `l90s-preview` Worker on workers.dev
+for `feat/**` pushes, and the `l90s` Worker on l90s.com from `main`. Every
+image is served from cloudcdn.pro.
 
-```shell
-ssg -n=docs -c=_posts -t=_layouts -o=output -s=public
-```
+## Licence
 
+Dual-licensed under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at
+your option.
 
-[00]: https://l90s.com "L90S Official Website"
-[01]: https://www.rust-lang.org/learn/get-started "Rust Getting started guide"
+[00]: https://l90s.com "L90S"
+[01]: https://static-site-generator.com "SSG, a static site generator written in Rust"
+[02]: https://github.com/sebastienrousseau/ssg-themes.github.io "ssg-themes"

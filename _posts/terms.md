@@ -1,106 +1,51 @@
 ---
-
-# Front Matter (YAML)
-
-author: "L90S"
-banner_alt: "A blurry image of a ball of light in the dark"
-banner_height: "100vh"
-banner_width: "100vw"
-banner: "https://kura.pro/stock/images/banners/daniele-franchi-Vl6YuVBLEys.webp"
-cdn: "https://kura.pro"
-changefreq: "weekly"
-charset: "UTF-8"
-cname: ""
-copyright: "© 2023 L90S. All rights reserved."
-date: "Dec 10, 2023"
+name: "L90S"
+short_name: "L90S"
+title: "Terms and Conditions of Use | L90S"
 description: "By accessing this website, you acknowledge and agree to be bound by these Terms and Conditions of Use and all applicable laws and regulations."
-format-detection: "telephone=no"
-form-id: ""
-hreflang: "en"
-icon: "https://kura.pro/l90s/images/favicon.ico"
-id: "https://l90s.com/terms/index.html"
-image_alt: "Logo of L90S"
-image_height: "100vh"
-image_width: "100vw"
-image: "https://kura.pro/l90s/images/logos/l90s.webp"
-keywords: "Terms of Use,Website Rules, Intellectual Property Rights, Third-party Links, User Responsibilities, Limitation of Liability, Website Use Agreement, Governing Laws for Online Use, Website Terms Changes, Contact"
+author: "L90S"
+date: "2023-12-10"
+news_publication_date: "2023-12-10"
+layout: "page"
 language: "en-US"
-layout: "link"
-locale: "en_US"
-logo_alt: "Logo of L90S"
-logo_height: "44"
-logo_width: "44"
-logo: "https://kura.pro/l90s/images/logos/l90s.webp"
-menu: "active"
-measurementID: "G-N0ZEEB8BNW"
-name: "Terms"
-permalink: "https://l90s.com/terms/index.html"
-rating: "general"
-referrer: "no-referrer"
-revisit-after: "7 days"
-robots: "index, follow"
-short_name: "l90s"
-subtitle: "What You Need to Know Before Using Our Services"
-tags: "agreement, copyright, intellectual property, liability, limitation, links, privacy, terms, trademark, use, website"
-theme_color: "rgb(40, 151, 255)"
-title: "Terms and Conditions of Use"
-url: "https://l90s.com/terms/index.html"
-viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
-
-# RSS - The RSS feed front matter (YAML).
-
-atom_link: "https://l90s.com/terms/rss.xml"
-category: "Technology"
-docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Shokunin 🦀 (version 0.0.20)"
-item_description: "By accessing this website, you acknowledge and agree to be bound by these Terms and Conditions of Use and all applicable laws and regulations."
-item_guid: "https://l90s.com/terms/rss.xml"
-item_link: "https://l90s.com/terms/rss.xml"
-item_pub_date: "2023-12-10T21:00:00+00:00"
-item_title: "Terms and Conditions of Use"
-last_build_date: "2023-12-10T21:00:00+00:00"
-managing_editor: "laurent@l90s.com"
-pub_date: "2023-12-10T21:00:00+00:00"
-ttl: "60"
-type: "website"
-webmaster: "laurent@l90s.com"
-
-# Apple - The Apple front matter (YAML).
-
-apple_mobile_web_app_orientations: "portrait"
-apple_touch_icon_sizes: "192x192"
-apple-mobile-web-app-capable: "yes"
-apple-mobile-web-app-status-bar-inset: "black"
-apple-mobile-web-app-status-bar-style: "black-translucent"
-apple-mobile-web-app-title: "Terms and Conditions of Use"
-apple-touch-fullscreen: "yes"
-
-# MS Application - The MS Application front matter (YAML).
-
-msapplication-navbutton-color: "rgb(40, 151, 255)"
-
-# Twitter Card - The Twitter Card front matter (YAML).
-
-twitter_card: "summary"
-twitter_creator: "@L90S_90"
-twitter_description: "By accessing this website, you acknowledge and agree to be bound by these Terms and Conditions of Use and all applicable laws and regulations."
-twitter_image: "https://kura.pro/l90s/images/logos/l90s.webp"
-twitter_image_alt: "Logo of L90S"
-twitter_site: "@L90S_90"
-twitter_title: "Terms and Conditions of Use"
-twitter_url: "https://l90s.com/terms/index.html"
-
-# Humans.txt - The Humans.txt front matter (YAML).
-
-author_website: "https://l90s.com/terms/index.html"
-author_twitter: "@L90S_90"
-author_location: "San Francisco, CA"
-thanks: "Thanks for reading!"
-site_last_updated: "2023-12-10"
-site_standards: "HTML5, CSS3, RSS, Atom, JSON, XML, YAML, Markdown, TOML"
-site_components: "Shokunin SSG, Shokunin CLI, Shokunin Templates, Shokunin Themes, Kaishi SSG, Kaishi CLI, Kaishi Templates, Kaishi Themes"
-site_software: "Shokunin, Rust"
-
+schema: "page"
+changefreq: "monthly"
+eyebrow: "Terms"
+headline: "Terms and Conditions of Use"
+lead: "What you need to know before using our website and services."
+brand_name: "L90S"
+logo: "https://cloudcdn.pro/l90s/v1/logos/l90s.svg"
+icon_svg: "https://cloudcdn.pro/l90s/v1/logos/l90s.svg"
+icon_ico: "https://cloudcdn.pro/l90s/v1/favicon.ico"
+touch_icon: "https://cloudcdn.pro/l90s/v1/icons/180x180.png"
+org_logo: "https://cloudcdn.pro/l90s/v1/icons/512x512.png"
+social_image: "https://cloudcdn.pro/l90s/v1/icons/512x512.png"
+social_image_width: "512"
+social_image_height: "512"
+social_image_alt: "L90S logo: a mountain range above water"
+theme_color: "#173c67"
+img_origin: "https://cloudcdn.pro"
+form_origin: "https://formspree.io"
+org_type: "ProfessionalService"
+org_description: "Fractional CFO services: part-time financial leadership for startups and emerging businesses."
+copyright_year: "2023"
+copyright_holder: "L90S"
+nav_1_label: "Home"
+nav_1_url: "/"
+nav_2_label: "About"
+nav_2_url: "/about/"
+nav_3_label: "Contact"
+nav_3_url: "/contact/"
+foot_1_label: "About"
+foot_1_url: "/about/"
+foot_2_label: "Contact"
+foot_2_url: "/contact/"
+foot_3_label: "Privacy policy"
+foot_3_url: "/privacy/"
+foot_4_label: "Terms of use"
+foot_4_url: "/terms/"
+foot_5_label: "LinkedIn"
+foot_5_url: "https://www.linkedin.com/in/laurent-saurel-442547"
 ---
 
 ## Agreement to Terms of Use
@@ -148,7 +93,7 @@ ACCESS OR USE THE WEBSITE.
 
 ## Privacy
 
-L90S’s [Privacy Policy](/privacy/index.html) applies to use of
+L90S’s [Privacy Policy](/privacy/) applies to use of
 this Site, and its terms are made a part of these Terms of Use by this
 reference. Additionally, by using the Site, you acknowledge and agree that
 Internet transmissions are never completely private or secure. You understand
@@ -171,4 +116,4 @@ revised terms.
 ## Contact Us
 
 If you have any questions about these Terms, please
-[contact us](/contact/index.html)
+[contact us](/contact/).
